@@ -24,25 +24,24 @@ check: false
 hide: false
 ```
 Let's break things down:
-* **id**: The Form ID of the Topic Info which you want to edit.
-* affects: The Form ID of the Topic Info that you want to hide or replace.
+* **id**: The Form ID of the Topic which you want to edit.
+* affects: The Form ID of the Topic that you want to hide or replace. It can/cannot? be the same as `id`.
   * *Default*: `0`
-* replace: The Form ID of the Topic Info that you want to be used in place of the affected Topic Info.
+* replace: The Form ID of the Topic that you want to be used in place of the affected Topic.
   * *Default*: `0`
-* text: The player response text to use in place of the  original one
-  * Slightly counter-intuitive: The replacement text is used if the edited topic is available as a response, while other operations listed affected the choicer available from this topic.
+* text: The player text to use in place of the original one for `id`.
+  * Slightly counter-intuitive: The replacement text is used for the edited topic `id` when available as a dialogue choice, while other operations listed here affect the choices available downstream of this topic.
   * *Default*: `""`
-* inject: A list of Topic Infos to add to this response
+* inject: A list of Topics to add as player responses after `id`
   * Injected Topics are independent of the underlying NPC response (which defines further player responses)
-  * Injections only occur when there is at least one other topic available
-    * Independent to if the other topic is valid (passes its conditions)
+  * Injections only occur when there is at least one pre-existing player response topic available, independently of whether the other topic is valid (passes its conditions)
   * *Default*: `[]`
 * conditions: The conditions to run against the speaker.
   * More info on conditions can be found on the [Conditions Wiki-Page](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions).
   * *Default*: `[]`
 * proceed: If this edit allows further edits by other configurations (does not consumes the editing process)
   * *Default*: `true`
-* check: If this edit should only be applied if there is at least one pre-existing player response that is valid (passes its conditions)
+* check: If this edit should only be applied if there is at least one pre-existing player response topic that is valid (passes its conditions)
   * *Default*: `false`
 * hide: If the affected topic should be hidden (removed) from the list of valid responses
   * If no affected topic is given, will hide *all* topics from this branch
@@ -51,7 +50,7 @@ Let's break things down:
   * *Default*: `false`
 
 A topic object is valid if all of the following holds:
-- The id field is present and references a valid `Topic` object.
-- If replace is present, then affects is present. Both are valid references to an existing `Topic` object.
-- Either replace is present, or text is non-empty, or inject is non-empty and references one or more valid `Topic` objects, or hide is true
+- The `id` field is present and references a valid `Topic` object.
+- If `replace` is present, then `affects` is present. Both are valid references to an existing `Topic` object.
+- Either `replace` is present, or `text` is non-empty, or `inject` is non-empty and references one or more valid `Topic` objects, or `hide` is true
 
